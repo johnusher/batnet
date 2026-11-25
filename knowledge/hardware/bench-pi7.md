@@ -67,6 +67,21 @@ Under load ([test](/tests/2026-10-23-hub-load-test.md)): 200 pretend phones
 on the app in every power mode with no errors; in high mode its power supply
 sagged when two cores worked hard (under-voltage and throttling, B65).
 
+# Back on the bench (2026-11-25)
+
+Switched on again downstairs next to the laptop, on the home WiFi, the
+Meshstick on its stock antenna, no screen. It was a month behind: Raspberry Pi
+OS brought up to date (115 packages, kernel 6.18.60), then redeployed
+(everything since 2026-10-23: the radio guard of B79, logs on the card, the
+temperature log, local IPv6 of B84). Its first redeploy met [B85](/known-problems.md).
+Test the same day: one private message each way with the roof hub, both
+delivered and acknowledged, heard straight at SNR +11 dB, RSSI −67 dBm, about
+0.6 s end to end. Indoors it hears three radios, one straight (the roof hub),
+against 78 in the hour on the roof. Its saved power mode is *low* (CPU 600 MHz,
+WiFi power saving on). It keeps hop limit 3 and two channels (MediumFast,
+BerlinMesh); the roof hub has hop limit 5 and SOS, TEST and Warnmeldung too.
+Its address on the home WiFi changes (DHCP): reach it by its `.local` name.
+
 # Radio settings
 
 EU_868, MediumFast (869.525 MHz) since the evening of 2026-10-21: it heard five times more radios than LongFast at this house ([test](/tests/2026-10-21-presets-and-antenna.md)); hop limit 3, 27 dBm configured (the

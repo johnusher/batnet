@@ -16,7 +16,22 @@ fi
 cp -R "$root/deploy/pi/." "$out/"
 ssh "$host" 'rm -rf ~/batnet-deploy && mkdir -p ~/batnet-deploy'
 scp -qr "$out/." "$host:batnet-deploy/"
-ssh "$host" 'sudo ~/batnet-deploy/setup.sh'
+# setup.sh runs on its own on the Pi, its output in a log this laptop follows:
+# a step can cut this SSH session (turning local IPv6 on withdraws the Pi's
+# global IPv6 address, which the session may be using), and setup.sh must
+# not die with it.
+ssh "$host" 'cd ~/batnet-deploy && sudo setsid sh -c "./setup.sh > setup.log 2>&1; echo \$? > setup.status" </dev/null >/dev/null 2>&1 &'
+shown=0
+while :; do
+  sleep 3
+  # A dropped connection is retried; the Pi may need a few seconds.
+  out=$(ssh -o ConnectTimeout=10 "$host" "tail -n +$((shown + 1)) ~/batnet-deploy/setup.log 2>/dev/null; echo @@; cat ~/batnet-deploy/setup.status 2>/dev/null" 2>/dev/null) || continue
+  status=${out##*@@}; status=${status//$'\n'/}
+  log=${out%@@*}; log=${log%$'\n'}
+  [ -n "$log" ] && { printf '%s\n' "$log"; shown=$((shown + $(printf '%s\n' "$log" | wc -l))); }
+  [ -n "$status" ] && break
+done
+[ "$status" = 0 ] || { echo "setup.sh failed (exit $status); its log: ~/batnet-deploy/setup.log on the Pi"; exit 1; }
 
 # Can this laptop open the hub by its name, quickly? A slow or failed name
 # lookup looks like a dead hub (B84), so say so now rather than later.

@@ -80,7 +80,8 @@ nmcli -t -f NAME,TYPE,DEVICE connection show | while IFS=: read -r name type dev
   case "$(nmcli -g ipv6.method connection show "$name")" in
     ignore|disabled)
       nmcli connection modify "$name" ipv6.method link-local && echo "  $name: local IPv6 on"
-      # Takes effect now without dropping the link (or this SSH session).
+      # Takes effect now without dropping the link; it does withdraw a global
+      # IPv6 address, and an SSH session over it (B85: deploy.sh copes).
       [ -n "$dev" ] && nmcli device reapply "$dev" >/dev/null || true ;;
   esac
 done
