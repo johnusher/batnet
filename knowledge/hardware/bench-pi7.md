@@ -76,8 +76,10 @@ OS brought up to date (115 packages, kernel 6.18.60), then redeployed
 temperature log, local IPv6 of B84). Its first redeploy met [B85](/known-problems.md).
 Test the same day: one private message each way with the roof hub, both
 delivered and acknowledged, heard straight at SNR +11 dB, RSSI −67 dBm, about
-0.6 s end to end. Indoors it hears three radios, one straight (the roof hub),
-against 78 in the hour on the roof. Then set like the roof hub: power mode
+0.6 s end to end. Indoors on its stock antenna it heard 62 radios in an hour,
+one straight (the roof hub), the rest through relays, against 69 on the roof
+the same hour (a count a minute after boot had said three: the list fills as
+radios are heard). Then set like the roof hub: power mode
 *high* (it was *low*: CPU 600 MHz, WiFi power saving on, which slowed its
 WiFi), hop limit 5 (was 3), and the same five channels in the same slots
 (MediumFast, BerlinMesh, SOS, TEST, Warnmeldung; keys copied from the roof
