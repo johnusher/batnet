@@ -2,6 +2,7 @@
 
 ## 2026-11-25
 * **Update**: [pi7](/hardware/bench-pi7.md) back on the bench beside the roof hub: OS updated (kernel 6.18.60), redeployed with everything since 2026-10-23; one private message each way between the two hubs, both delivered, heard straight at +11 dB. Its first redeploy lost the SSH session when `setup.sh` turned local IPv6 on and `setup.sh` died half-way ([B85](/known-problems.md), resolved): `deploy.sh` now runs `setup.sh` detached on the Pi and follows its log.
+* **Update**: [pi7](/hardware/bench-pi7.md) set like the roof hub: power mode high (was low), hop limit 5 (was 3), channels SOS, TEST and Warnmeldung added in the same slots with the same keys, sharing no position.
 
 ## 2026-11-20
 * **Update**: Messages on the roof hub looked weaker today (about −9 dB, none above −7) than on 17 and 18 November (up to +7 dB). The hub is fine: the noise floor (about −110 dBm) and the signal of copies too weak to read (about −12 dB) are the same all four days, and the other neighbours heard straight are as before. The strongest relay, heard straight at about −1 dB, went silent on 19 November at about 14:40, its battery at 14 % in its last report and its signal sliding from −1 to −5 dB over its last hours. A message's signal is the last relay's ([B71](/known-problems.md)), so with it gone, messages come through weaker relays. This relay went silent once before (3 to 6 November).

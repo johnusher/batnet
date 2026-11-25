@@ -77,9 +77,13 @@ temperature log, local IPv6 of B84). Its first redeploy met [B85](/known-problem
 Test the same day: one private message each way with the roof hub, both
 delivered and acknowledged, heard straight at SNR +11 dB, RSSI −67 dBm, about
 0.6 s end to end. Indoors it hears three radios, one straight (the roof hub),
-against 78 in the hour on the roof. Its saved power mode is *low* (CPU 600 MHz,
-WiFi power saving on). It keeps hop limit 3 and two channels (MediumFast,
-BerlinMesh); the roof hub has hop limit 5 and SOS, TEST and Warnmeldung too.
+against 78 in the hour on the roof. Then set like the roof hub: power mode
+*high* (it was *low*: CPU 600 MHz, WiFi power saving on, which slowed its
+WiFi), hop limit 5 (was 3), and the same five channels in the same slots
+(MediumFast, BerlinMesh, SOS, TEST, Warnmeldung; keys copied from the roof
+hub's saved settings, not over its API; no position shared on any but the
+first). The command-line tool refuses an 11-letter channel name in `--ch-add`
+(the radio takes it): add it as a short name, then `--ch-set name`.
 Its address on the home WiFi changes (DHCP): reach it by its `.local` name.
 
 # Radio settings
