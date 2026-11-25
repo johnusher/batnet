@@ -20,7 +20,7 @@ and stay out of this repo ([secret hygiene](/security/secret-hygiene.md)).
 |---|---|
 | Board | Raspberry Pi Zero 2 W rev 1.0, 512 MB (416 MB usable), swap on zram |
 | Storage | 8 GB microSD: 6.8 GB root. 1.1 GB free after set-up on the desktop image; 3.2 GB free once the desktop was removed |
-| OS | Raspberry Pi OS (Debian 13 trixie, arm64), kernel 6.12. Came as the desktop image, booting to text; the desktop was removed on 2026-10-23 (below) |
+| OS | Raspberry Pi OS (Debian 13 trixie, arm64), kernel 6.12, 6.18 from 2026-11-25 (254 packages brought up to date, rebooted, the radio back in about a minute). Came as the desktop image, booting to text; the desktop was removed on 2026-10-23 (below) |
 | LoRa | Elecrow **Meshstick** (CH341, USB ID `1a86:5512`) on the Zero's one micro-USB data port; a USB WiFi stick for batman-adv would need a hub as well. Found by meshtasticd as soon as it was plugged in |
 | WiFi | built-in only, on the home network: two profiles, the router (preferred) and its extender (same password, same network) |
 | Screen | none: no kiosk on a small Pi |
