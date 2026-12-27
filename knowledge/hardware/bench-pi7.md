@@ -117,9 +117,11 @@ matters. Over the tunnel the panel opens with `ssh -L 8080:localhost:80`, as
 the owner (a connection from the Pi itself is treated as its screen: PINs
 shown, every button open), never forwarded to anyone else that way.
 
-**Its radio is off from 2026-12-27** at the owner's wish: indoors and low in
-the house it hears little, and the roof hub does the listening. pi7 is now a
-way in, from away, to the roof hub's panel and the cameras. Everything stays
+**Its radio goes off** once the owner can reach the roof hub's panel from
+away (2026-12-27, the owner's rule): indoors and low in the house it hears
+little, and the roof hub does the listening; until then it stays on, as the
+owner's way to the mesh from away. pi7 becomes a way in to both hubs' panels
+and the cameras, with a switch for its own radio there. Everything stays
 installed: `sudo batnet-radio off|on|status` (`deploy/pi/batnet-radio`) stops
 and disables, or enables and starts, meshtasticd, batnet-hub, the screen and
 the radio guard together. Off leaves `/etc/batnet/radio-off`, so `setup.sh` and
