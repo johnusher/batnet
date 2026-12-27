@@ -113,6 +113,8 @@ install -m644 systemd/batnet-radio-guard.service systemd/batnet-radio-guard.time
 # How warm the Pi is, every 5 minutes, to set against the weather (tools/temptrack).
 install -m755 batnet-temp-log /usr/local/lib/batnet/batnet-temp-log
 install -m644 systemd/batnet-temp-log.service systemd/batnet-temp-log.timer /etc/systemd/system/
+# The radio hub's switch: sudo batnet-radio off|on|status.
+install -m755 batnet-radio /usr/local/sbin/batnet-radio
 
 say "Logs on the card (at most 400 MB), not only in memory"
 install -d /etc/systemd/journald.conf.d
@@ -134,11 +136,16 @@ if [ "$noscreen" = 1 ]; then
 else install -m644 systemd/batnet-screen.service /etc/systemd/system/; fi
 systemctl daemon-reload
 systemctl enable --now batnet-clock.timer >/dev/null
-systemctl enable --now batnet-radio-guard.timer >/dev/null
 systemctl enable --now batnet-temp-log.timer >/dev/null
+if [ -f /etc/batnet/radio-off ]; then
+  # Turned off with batnet-radio off: installed and updated, left off.
+  say "The radio hub is off on this Pi (sudo batnet-radio on to bring it back)"
+else
+systemctl enable --now batnet-radio-guard.timer >/dev/null
 systemctl enable meshtasticd.service >/dev/null
 systemctl restart meshtasticd.service
-if [ -x /usr/local/bin/batnetd ]; then
+fi
+if [ -x /usr/local/bin/batnetd ] && [ ! -f /etc/batnet/radio-off ]; then
   systemctl enable batnet-hub.service >/dev/null
   systemctl restart batnet-hub.service
   if [ "$noscreen" != 1 ]; then

@@ -1,0 +1,27 @@
+#!/bin/sh
+# Turn a Pi's batnet radio hub on or off, keeping everything installed:
+# meshtasticd (the LoRa radio), batnet-hub (the house app and the panel), the
+# HDMI screen and the radio's memory guard. Off leaves /etc/batnet/radio-off,
+# so setup.sh and deploy.sh leave the hub off too; on removes it.
+#   sudo batnet-radio off | on | status
+set -u
+mark=/etc/batnet/radio-off
+units="meshtasticd.service batnet-hub.service batnet-radio-guard.timer"
+screen=""
+[ -f /etc/systemd/system/batnet-screen.service ] && screen=batnet-screen.service
+case "${1:-status}" in
+  off)
+    mkdir -p /etc/batnet && touch $mark
+    systemctl disable --now $units $screen 2>/dev/null
+    echo "batnet radio off: meshtasticd and the hub stopped and will not start at boot (sudo batnet-radio on brings them back)" ;;
+  on)
+    rm -f $mark
+    systemctl enable --now $units
+    # batnetd starts the screen itself when one is plugged in.
+    [ -n "$screen" ] && systemctl enable $screen 2>/dev/null
+    echo "batnet radio on: meshtasticd and the hub running, and at every boot" ;;
+  status)
+    [ -f $mark ] && echo "off (by batnet-radio)" || echo "on"
+    for u in $units $screen; do printf '  %-26s %s, %s\n' $u "$(systemctl is-active $u)" "$(systemctl is-enabled $u 2>/dev/null)"; done ;;
+  *) echo "usage: batnet-radio off|on|status" >&2; exit 2 ;;
+esac

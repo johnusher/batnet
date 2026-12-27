@@ -117,6 +117,15 @@ matters. Over the tunnel the panel opens with `ssh -L 8080:localhost:80`, as
 the owner (a connection from the Pi itself is treated as its screen: PINs
 shown, every button open), never forwarded to anyone else that way.
 
+**Its radio is off from 2026-12-27** at the owner's wish: indoors and low in
+the house it hears little, and the roof hub does the listening. pi7 is now a
+way in, from away, to the roof hub's panel and the cameras. Everything stays
+installed: `sudo batnet-radio off|on|status` (`deploy/pi/batnet-radio`) stops
+and disables, or enables and starts, meshtasticd, batnet-hub, the screen and
+the radio guard together. Off leaves `/etc/batnet/radio-off`, so `setup.sh` and
+`deploy.sh --binary` update the hub but leave it off. Tested both ways the same
+day. The clock and temperature timers keep running.
+
 # Radio settings
 
 EU_868, MediumFast (869.525 MHz) since the evening of 2026-10-21: it heard five times more radios than LongFast at this house ([test](/tests/2026-10-21-presets-and-antenna.md)); hop limit 3, 27 dBm configured (the
