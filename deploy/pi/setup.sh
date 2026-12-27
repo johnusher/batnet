@@ -102,6 +102,16 @@ install -m644 dnsmasq-batnet.conf /etc/NetworkManager/dnsmasq-shared.d/batnet.co
 install -d /etc/issue.d
 install -m644 batnet.issue /etc/issue.d/batnet.issue
 
+say "Names on the LAN (<pi>.local) answered at once"
+# Raspberry Pi OS's mdns4_minimal first asks the router's DNS whether "local"
+# is a unicast domain, and a home router can take 4 s to say no, at every
+# lookup of another hub's .local name; mdns (IPv4 and IPv6) with mdns.allow
+# skips that question (B88).
+if grep -q '^hosts:.*mdns4_minimal' /etc/nsswitch.conf; then
+  printf '.local.\n.local\n' >/etc/mdns.allow
+  sed -i 's/^hosts:.*/hosts:          files mdns [NOTFOUND=return] dns/' /etc/nsswitch.conf
+fi
+
 say "Watchdogs"
 # The Pi's hardware watchdog reboots it if the system hangs for 15 s.
 install -d /etc/systemd/system.conf.d

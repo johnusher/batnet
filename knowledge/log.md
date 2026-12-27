@@ -2,6 +2,7 @@
 
 ## 2026-12-27
 * **Update**: Both bench hubs brought up to date after a month ([pi7](/hardware/bench-pi7.md) off since 2026-11-25): 110 and 64 packages, kernel 6.18.65, rebooted, services and radio back; batnetd already current. Why pi7's Traffic view shows stronger signals than the roof hub's: three quarters of its packets come through the roof hub as the last relay, at about +11 dB ([B71](/known-problems.md)), so it mostly measures the roof hub. pi7 is now shared with another of the owner's projects and reachable from away (an SSH tunnel, Raspberry Pi Connect's shell). A security check of both hubs: [B87](/known-problems.md) (SSH defaults, no automatic security updates, a tunnel to the Pi's loopback gives the panel away), B35 still open.
+* **Update**: [B88](/known-problems.md) resolved: a hub's lookup of another hub's `.local` name took 4 s (the router asked first whether "local" is a unicast domain); `setup.sh` uses nss-mdns's full module with `mdns.allow`, 6 to 8 ms, done on pi7.
 * **Update**: [pi7](/hardware/bench-pi7.md)'s radio hub to go off once the roof hub's panel can be reached from away (it hears little indoors; the roof hub listens), on until then, everything kept installed: `sudo batnet-radio off|on|status` (new, `deploy/pi/batnet-radio`, installed by `setup.sh`) switches meshtasticd, the hub, the screen and the radio guard together, and a Pi switched off stays off through `setup.sh` and `deploy.sh --binary`.
 
 ## 2026-11-25
