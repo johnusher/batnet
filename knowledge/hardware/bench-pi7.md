@@ -88,6 +88,35 @@ first). The command-line tool refuses an 11-letter channel name in `--ch-add`
 (the radio takes it): add it as a short name, then `--ch-set name`.
 Its address on the home WiFi changes (DHCP): reach it by its `.local` name.
 
+# A month later, and a second project (2026-12-27)
+
+Off from the night of 2026-11-25 to 2026-12-27 (no clean shutdown in its
+journal). Switched on again, it and the roof hub were brought up to date (110
+and 64 packages, kernel 6.18.60 to 6.18.65, rebooted, services and radio back);
+batnetd needed nothing, no code had changed since 2026-11-18.
+
+**Why its Traffic view shows stronger signals than the roof hub's.** In the
+first minutes after its boot 13 of its 17 packets (76 %) came through the roof
+hub as the last relay, heard straight at about +11 dB, RSSI about −70 dBm,
+while the roof hub hears the far radios at a city's usual −10 dB and
+−118 dBm. A packet's signal is the last relay's ([B71](/known-problems.md)),
+and the roof hub, three floors up and a few metres away, passes on nearly all
+pi7 hears: so pi7's view mostly measures the roof hub, not the mesh. The roof
+hub in turn hears pi7 straight at about +11 dB, but rarely shows it: it hears
+each packet first from farther away, and a later copy is a duplicate.
+
+**Shared with another of the owner's projects** from 2026-12-27 (home cameras,
+in its own folder and units, at low priority). It keeps off batnet's ports
+(80, 4403, 9443), units and data. The owner reaches pi7 from away through that
+project's outbound SSH tunnel to a cloud server, which forwards only SSH, and
+through Raspberry Pi Connect's remote shell (`rpi-connect-lite`, installed by
+hand: `setup.sh` purges `rpi-connect`, not the lite package, so a redeploy
+keeps it). Connect's shell is the Pi user with sudo without a password, so the
+owner's Raspberry Pi ID can open root on the hub: two-step sign-in on it
+matters. Over the tunnel the panel opens with `ssh -L 8080:localhost:80`, as
+the owner (a connection from the Pi itself is treated as its screen: PINs
+shown, every button open), never forwarded to anyone else that way.
+
 # Radio settings
 
 EU_868, MediumFast (869.525 MHz) since the evening of 2026-10-21: it heard five times more radios than LongFast at this house ([test](/tests/2026-10-21-presets-and-antenna.md)); hop limit 3, 27 dBm configured (the

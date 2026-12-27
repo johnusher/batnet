@@ -1,5 +1,8 @@
 # Bundle update log
 
+## 2026-12-27
+* **Update**: Both bench hubs brought up to date after a month ([pi7](/hardware/bench-pi7.md) off since 2026-11-25): 110 and 64 packages, kernel 6.18.65, rebooted, services and radio back; batnetd already current. Why pi7's Traffic view shows stronger signals than the roof hub's: three quarters of its packets come through the roof hub as the last relay, at about +11 dB ([B71](/known-problems.md)), so it mostly measures the roof hub. pi7 is now shared with another of the owner's projects and reachable from away (an SSH tunnel, Raspberry Pi Connect's shell). A security check of both hubs: [B87](/known-problems.md) (SSH defaults, no automatic security updates, a tunnel to the Pi's loopback gives the panel away), B35 still open.
+
 ## 2026-11-25
 * **Update**: [pi7](/hardware/bench-pi7.md) back on the bench beside the roof hub: OS updated (kernel 6.18.60), redeployed with everything since 2026-10-23; one private message each way between the two hubs, both delivered, heard straight at +11 dB. Its first redeploy lost the SSH session when `setup.sh` turned local IPv6 on and `setup.sh` died half-way ([B85](/known-problems.md), resolved): `deploy.sh` now runs `setup.sh` detached on the Pi and follows its log.
 * **Update**: [pi7](/hardware/bench-pi7.md) set like the roof hub: power mode high (was low), hop limit 5 (was 3), channels SOS, TEST and Warnmeldung added in the same slots with the same keys, sharing no position.
