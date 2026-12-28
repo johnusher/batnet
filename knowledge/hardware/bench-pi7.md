@@ -129,7 +129,12 @@ the radio guard together. Off leaves `/etc/batnet/radio-off`, so `setup.sh` and
 day. The clock and temperature timers keep running.
 On 2026-12-28 the owner unplugged the Meshstick and moved pi7 beside the home
 router, on Ethernet; its radio hub was already off, so nothing at boot looks
-for the stick. Plug it back in before `sudo batnet-radio on`.
+for the stick. Plug it back in before `sudo batnet-radio on`. Later that day
+it went back on WiFi (the home's WiFi trouble that morning was the range
+extender, not pi7). The other project keeps pi7 reachable while the owner is
+away: WiFi power saving off (a NetworkManager drop-in, no connection edited)
+and a network watchdog that reboots pi7 after 20 minutes without the router,
+backing off to at most every 6 hours.
 
 # Radio settings
 
