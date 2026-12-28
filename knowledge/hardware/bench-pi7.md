@@ -127,6 +127,9 @@ and disables, or enables and starts, meshtasticd, batnet-hub, the screen and
 the radio guard together. Off leaves `/etc/batnet/radio-off`, so `setup.sh` and
 `deploy.sh --binary` update the hub but leave it off. Tested both ways the same
 day. The clock and temperature timers keep running.
+On 2026-12-28 the owner unplugged the Meshstick and moved pi7 beside the home
+router, on Ethernet; its radio hub was already off, so nothing at boot looks
+for the stick. Plug it back in before `sudo batnet-radio on`.
 
 # Radio settings
 
